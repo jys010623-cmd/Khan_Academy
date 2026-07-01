@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 | Khan Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lesson-wrap{max-width:1000px;margin:0 auto;padding:24px;}
+.crumb{display:flex;align-items:center;justify-content:space-between;
+  border:1.5px solid var(--green-line);border-radius:12px;padding:16px 22px;font-weight:900;font-size:16px;margin-bottom:18px;}
+.crumb .l{display:flex;align-items:center;gap:14px;}
+.crumb .l .ic{width:26px;height:26px;border-radius:6px;background:var(--bg-gray);flex:none;}
+.crumb .sep{color:var(--line-strong);font-weight:400;margin:0 6px;}
+.player{background:#000;border-radius:12px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;margin-bottom:20px;cursor:pointer;}
+.player .play{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:flex;align-items:center;justify-content:center;font-size:30px;color:#000;padding-left:6px;transition:.15s;}
+.player .play:hover{transform:scale(1.06);}
+.player.playing .play{opacity:0;pointer-events:none;}
+.player .bar{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;gap:14px;padding:0 18px;color:#fff;font-size:13px;}
+.player .bar .track{flex:1;height:4px;background:rgba(255,255,255,.35);border-radius:3px;position:relative;}
+.player .bar .track span{position:absolute;left:0;top:0;bottom:0;width:22%;background:#fff;border-radius:3px;transition:width .25s linear;}
+
+.card{border:1.5px solid var(--green-line);border-radius:12px;padding:22px 26px;margin-bottom:20px;}
+.intro-card{display:flex;align-items:center;gap:22px;}
+.intro-card .k{color:var(--blue);font-weight:900;font-size:17px;flex:none;}
+.intro-card .txt{flex:1;font-size:15px;}
+.intro-card .solve{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:12px 22px;font-weight:700;text-decoration:none;}
+.intro-card .solve:hover{background:var(--blue-dark);}
+.sec-title{color:var(--blue);font-weight:900;font-size:17px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.transcript{color:var(--ink-soft);font-size:14.5px;line-height:1.9;white-space:pre-line;padding-left:36px;}
+.q-input{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.q-input input{flex:1;border:1.5px solid var(--line-strong);border-radius:8px;padding:13px 16px;font-size:14px;outline:none;color:var(--ink);}
+.q-input input:focus{border-color:var(--blue);}
+.q-input .send{border-radius:8px;background:var(--blue);color:#fff;border:none;flex:none;font-size:14px;font-weight:700;padding:12px 20px;}
+.q-input .send:hover{background:var(--blue-dark);}
+.qa{display:grid;grid-template-columns:70px 1fr;gap:6px 16px;font-size:14px;line-height:1.7;}
+.qa .who{font-weight:700;color:var(--ink);}
+.qa .msg{color:var(--ink-soft);}
+.qa .msg.long{color:var(--gray);font-size:13px;line-height:1.9;}
+@media(max-width:640px){
+  .intro-card{flex-direction:column;align-items:flex-start;gap:14px;}
+  .qa{grid-template-columns:1fr;gap:2px;}
+  .transcript{padding-left:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <button class="hamburger" aria-label="메뉴">☰</button>
+    <div class="search"><span>🔍</span><input aria-label="검색" placeholder="검색어 입력"></div>
+    <a class="brand brand-center" href="index.html"><img src="assets/logo.png" alt="Khan Academy"></a>
+    <div class="nav-right">
+      <a class="btn btn-ghost-green hide-sm" href="#">기부하기</a>
+      <a class="btn btn-ghost-blue hide-sm" href="login.html">로그인</a>
+      <a class="btn btn-primary" href="signup.html">가입하기</a>
+    </div>
+  </div>
+</header>
+
+<div class="lesson-wrap">
+  <div class="crumb">
+    <span class="l" id="cr-left"><span class="ic"></span>초등학교 <span class="sep">|</span> 2학년 <span class="sep">|</span> 1학기</span>
+    <span id="cr-right">1단원 &nbsp; 세 자리 수</span>
+  </div>
+
+  <div class="player" id="player">
+    <div class="play" id="play-btn">▶</div>
+    <div class="bar"><span id="time">0:00 / 5:59</span><span class="track"><span id="seek"></span></span><span>⚙ ⛶</span></div>
+  </div>
+
+  <div class="card intro-card">
+    <span class="k">소개</span>
+    <span class="txt" id="intro-txt">394와 397을 비교해 봅시다.</span>
+    <a class="solve" id="solve-link" href="quiz.html">문제 풀기</a>
+  </div>
+
+  <div class="card">
+    <h2 class="sec-title">대본</h2>
+    <div class="transcript" id="transcript">394가 397보다 큰지 작은지 알아본 후 '또는'을 이용해 나타내세요
+
+&lt; 는 '~보다 작다' 라는 기호이고 &gt;는 '~보다 크다' 라는 기호입니다
+두 수 394와 397을 써 볼게요 394와 397 두 수 모두 백의 자리가 3으로 같습니다
+그리고 두 수 모두 90을 가지고 있네요
+
+첫 번째 수는 300 + 90 + 4이고 두 번째 수는 300 + 90 + 7입니다
+수직선에서 4는 7보다 먼저 나오기 때문에 4는 7보다 작습니다
+따라서 394는 397보다 작습니다
+기호를 이용해 나타내면 394 &lt; 397 입니다
+
+이 기호의 좁은 쪽이 작은 수를 향한다는 것을 기억하면 쉽게 외울 수 있어요
+또는 397 &gt; 394라고 쓸 수도 있어요
+큰 수는 기호가 넓게 벌어진 쪽에 씁니다
+이 부분은 좁은 방향이고 이 부분은 넓은 방향입니다</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec-title">질문</h2>
+    <div class="q-input">
+      <input id="q-field" aria-label="질문 입력" placeholder="궁금한 점을 입력하고 전송을 눌러보세요.">
+      <button class="send" id="q-send">전송</button>
+    </div>
+    <div class="qa" id="qa-list">
+      <span class="who">학생</span>
+      <span class="msg">부등호에서 벌어진 쪽과 좁은 쪽 중 어느 쪽이 큰 수를 가리키나요?</span>
+      <span class="who">칸아카데미</span>
+      <span class="msg long">부등호는 넓게 벌어진 쪽이 큰 수를, 뾰족하게 좁은 쪽이 작은 수를 가리켜요. 예를 들어 394 &lt; 397에서 좁은 쪽이 작은 수인 394를 향하고, 벌어진 쪽이 큰 수인 397을 향합니다. "좁은 쪽 = 작은 수"라고 기억하면 헷갈리지 않아요.</span>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-mission">
+        <p>칸아카데미의 미션은 세계적인 수준의 교육을 전 세계 누구에게나 무료로 제공하는 것입니다.</p>
+        <p>칸아카데미는 미국의 세법 501조 C(3) 항에 따라 세금이 면제되는 비영리 기관입니다. 지금 <a href="#">기부하기</a> 또는 <a href="#">자원 봉사</a>를 시작해 보세요!</p>
+      </div>
+      <div class="footer-col"><h4>소개</h4><ul>
+        <li><a href="#">뉴스</a></li><li><a href="#">효과</a></li><li><a href="#">칸아카데미팀</a></li>
+        <li><a href="#">칸아카데미 인턴 사원</a></li><li><a href="#">칸아카데미 콘텐츠 전문가</a></li>
+        <li><a href="#">칸아카데미 캠페인</a></li><li><a href="#">칸아카데미 서포터즈</a></li>
+        <li><a href="#">칸아카데미 기여자</a></li><li><a href="#">칸아카데미 재무</a></li>
+        <li><a href="#">커리어</a></li><li><a href="#">인턴십</a></li><li><a href="#">쿠키 기본 설정</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>칸아카데미와 소통하기</h4><ul>
+        <li><a href="#">지원 센터</a></li><li><a href="#">지원 커뮤니티</a></li>
+        <li><a href="#">이야기 공유</a></li><li><a href="#">보도자료</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>코스</h4><ul>
+        <li><a href="courses.html?cat=초등학교">초등학교</a></li><li><a href="courses.html?cat=중학교">중학교</a></li><li><a href="courses.html?cat=고등학교">고등학교</a></li>
+      </ul>
+      <div class="store-badges">
+        <div class="store-badge"><span>▶</span><div><span>에서 다운로드</span><br><b>App Store</b></div></div>
+        <div class="store-badge"><span>▶</span><div><span>에서 다운로드</span><br><b>Google Play</b></div></div>
+      </div></div>
+    </div>
+    <div class="footer-bottom">
+      <span>언어 <b style="color:#fff;">한국어 ▾</b></span>
+      <span class="flags">국가 🇺🇸 미국 · 🇮🇳 인도 · 🇲🇽 멕시코 · 🇧🇷 브라질</span>
+      <div class="footer-legal" style="margin-left:auto;">
+        <span>©2026 Khan Academy</span><a href="#">이용약관</a><a href="#">개인정보 보호정책</a>
+        <a href="#">쿠키방침</a><a href="#">접근성 선언문</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- 파라미터로 크럼/제목/대본 채우기 ---- */
+(function(){
+  const p = new URLSearchParams(location.search);
+  const c=p.get('c'), g=p.get('g'), s=p.get('s'), u=p.get('u'), t=p.get('t');
+  const sl = document.getElementById('solve-link');
+  if(sl) sl.href = 'quiz.html' + (p.toString() ? ('?'+p.toString()) : '');
+  if(!t) return;
+  const unitClean = (u||'').replace(/^\[(.+?)\]\s*/, '$1 ');
+  document.title = t + ' | Khan Academy';
+  document.getElementById('cr-left').innerHTML =
+    '<span class="ic"></span>' + (c||'') + ' <span class="sep">|</span> ' + (g?g+'학년':'') + ' <span class="sep">|</span> ' + (s?s+'학기':'');
+  document.getElementById('cr-right').textContent = unitClean;
+  document.getElementById('intro-txt').textContent = t;
+  const tr = document.getElementById('transcript');
+  if(tr) tr.textContent =
+    '이 영상에서는 ' + unitClean + ' 단원의 \'' + t + '\' 내용을 예제와 함께 단계별로 살펴봅니다.\n\n' +
+    '핵심 개념을 이해한 뒤, 아래 \'문제 풀기\'에서 배운 내용을 직접 확인해 보세요.';
+})();
+
+/* ---- 동영상 플레이어 (모의 재생) ---- */
+(function(){
+  const player=document.getElementById('player');
+  const seek=document.getElementById('seek');
+  const time=document.getElementById('time');
+  if(!player) return;
+  const TOTAL=359;
+  let t=0, timer=null, playing=false;
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  function tick(){
+    t+=1; if(t>=TOTAL){ t=TOTAL; pause(); }
+    seek.style.width=(t/TOTAL*100)+'%';
+    time.textContent=fmt(t)+' / 5:59';
+  }
+  function play(){ playing=true; player.classList.add('playing'); timer=setInterval(tick,300); }
+  function pause(){ playing=false; player.classList.remove('playing'); clearInterval(timer); }
+  player.addEventListener('click',()=> playing?pause():play());
+})();
+
+/* ---- 질문 전송 ---- */
+(function(){
+  const field=document.getElementById('q-field');
+  const send=document.getElementById('q-send');
+  const list=document.getElementById('qa-list');
+  if(!send||!field||!list) return;
+  const replies=[
+    '좋은 질문이에요! 핵심은 자리값을 기준으로 수를 비교하는 것입니다. 백의 자리부터 차례대로 비교해 보세요.',
+    '이 개념은 각 자리의 숫자가 나타내는 값을 이해하면 훨씬 쉬워져요. 예를 들어 300은 100이 3개인 값입니다.',
+    '헷갈릴 땐 수를 자리값의 합(예: 394 = 300 + 90 + 4)으로 풀어써 보면 도움이 됩니다.'
+  ];
+  let n=0;
+  function add(who,msg,long){
+    const w=document.createElement('span'); w.className='who'; w.textContent=who;
+    const m=document.createElement('span'); m.className='msg'+(long?' long':''); m.textContent=msg;
+    list.appendChild(w); list.appendChild(m);
+  }
+  function submit(){
+    const q=field.value.trim(); if(!q) return;
+    add('학생', q, false);
+    field.value='';
+    setTimeout(()=>add('칸아카데미', replies[n++ % replies.length], true), 350);
+  }
+  send.addEventListener('click',submit);
+  field.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submit(); }});
+})();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>
