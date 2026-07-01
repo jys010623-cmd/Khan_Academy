@@ -80,6 +80,7 @@ button{font-family:inherit;cursor:pointer;}
   flex:0 1 260px;display:flex;align-items:center;gap:8px;background:#fff;
   border:1.5px solid var(--green-line);border-radius:20px;padding:7px 14px;color:var(--gray);
 }
+.nav .search .search-ic{flex:0 0 auto;color:var(--gray);}
 .nav .search input{border:none;outline:none;background:none;flex:1;font-size:14px;color:var(--ink);}
 .nav .brand-center{margin:0 auto;}
 .nav .spacer{flex:1;}
