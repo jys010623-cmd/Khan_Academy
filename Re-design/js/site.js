@@ -47,7 +47,7 @@
     if (input) input.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); go(); }
     });
-    const icon = box.querySelector('span');
+    const icon = box.querySelector('.search-ic');
     if (icon) { icon.style.cursor = 'pointer'; icon.addEventListener('click', go); }
   });
 })();
